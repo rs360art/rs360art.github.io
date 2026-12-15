@@ -4,13 +4,13 @@ const PROJECTS = [
     title: "2026 단원미술제 선정작가전",
     meta: "2026 · Commissioned Work",
     // 메인 화면 중앙에 뜰 대표사진 (틀 없이 출력)
-    cover: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=1400&q=85",
+    cover: "images/Timeline 1_01_00_00_00.jpg",
     // 상세 페이지 좌우 갤러리에 나열될 세부 사진 및 유튜브 영상 목록
     media: [
-      { type: "image", src: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=1600&q=85" },
-      { type: "image", src: "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1600&q=85" },
-      { type: "image", src: "https://images.unsplash.com/photo-1449844908441-8829872d2607?w=1600&q=85" },
-      { type: "image", src: "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=1600&q=85" },
+      { type: "image", src: "images/Timeline 1_01_00_16_23.jpg" },
+      { type: "image", src: "images/Timeline 1_01_00_34_22.jpg" },
+      { type: "image", src: "images/Timeline 1_01_01_36_25.jpg" },
+      { type: "image", src: "images/Timeline 1_01_02_02_29.jpg" },
       // 유튜브 영상을 넣고 싶을 때는 아래와 같이 type: "youtube"와 youtubeId만 적으면 됩니다.
       {
         type: "youtube",
