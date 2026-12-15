@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RS360 — Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 상단 고정 헤더: RS360 로고 옆에 Project / Contact 배치 -->
+  <header class="site-header">
+    <div class="header-left">
+      <a href="#" id="logoBtn" class="brand-logo">RS360</a>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <button id="navProjectBtn" class="nav-link is-active">Project</button>
+        <button id="navContactBtn" class="nav-link">Contact</button>
+      </nav>
+    </div>
+
+    <button id="backBtn" class="back-btn hidden" aria-label="목록으로 돌아가기">
+      ← 목록으로
+    </button>
+  </header>
+
+  <!-- 1. Project 카테고리 화면: 중앙 카드 스택 캐러셀 -->
+  <main id="mainView" class="main-view">
+    <div class="carousel-stage">
+      <button id="prevBtn" class="nav-arrow prev" aria-label="이전 프로젝트">&#8249;</button>
+      
+      <div id="cardTrack" class="card-track">
+        <!-- data.js의 프로젝트 1, 2, 3, 4가 이곳에 표시됩니다 -->
+      </div>
+
+      <button id="nextBtn" class="nav-arrow next" aria-label="다음 프로젝트">&#8250;</button>
+    </div>
+
+    <div class="carousel-indicator">
+      <span id="currentIndex">01</span> / <span id="totalCount">00</span>
+    </div>
+  </main>
+
+  <!-- 2. Project 상세 화면 -->
+  <section id="detailView" class="detail-view hidden">
+    <div class="detail-header">
+      <h1 id="detailTitle" class="detail-title">프로젝트 제목</h1>
+      <p id="detailMeta" class="detail-meta">2026 · Photography / Video</p>
+    </div>
+
+    <div class="gallery-wrapper">
+      <div id="detailGallery" class="detail-gallery"></div>
+      <p class="scroll-hint">좌우로 스크롤하거나 드래그하여 작업물을 확인하세요 · 클릭 시 크게 보기</p>
+    </div>
+
+    <article class="detail-description">
+      <div class="desc-inner">
+        <h2>Project Note</h2>
+        <div id="detailText" class="desc-text"></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 3. Contact 카테고리 화면 -->
+  <section id="contactView" class="contact-view hidden">
+    <div class="contact-inner">
+      <ul class="contact-list">
+        <li>
+          <span class="contact-label">Name</span>
+          <span class="contact-value">류은우 / Ryu Eunwoo</span>
+        </li>
+        <li>
+          <span class="contact-label">Tel</span>
+          <a href="tel:+821075258320" class="contact-value contact-link">+82 10-7525-8320</a>
+        </li>
+        <li>
+          <span class="contact-label">E-Mail</span>
+          <a href="mailto:rs360art@gmail.com" class="contact-value contact-link">rs360art@gmail.com</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 사진/유튜브 크게 보기 모달 (라이트박스) -->
+  <div id="lightbox" class="lightbox hidden">
+    <button id="closeLightbox" class="lightbox-close" aria-label="닫기">&times;</button>
+    <div id="lightboxContent" class="lightbox-content"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

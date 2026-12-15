@@ -1,0 +1,523 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+:root {
+  --bg-color: #ffffff;
+  --text-primary: #111111;
+  --text-secondary: #777777;
+  --accent: #000000;
+  --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 상단 헤더 (RS360 로고 + Project / Contact 메뉴) */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 28px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 44px;
+  pointer-events: auto;
+}
+
+.brand-logo {
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px 0;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+}
+
+.nav-link.is-active {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.nav-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--text-primary);
+}
+
+.back-btn {
+  pointer-events: auto;
+  color: var(--text-primary);
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.back-btn:hover {
+  background: rgba(0, 0, 0, 0.12);
+  transform: translateX(-2px);
+}
+
+/* =========================================
+   1. 메인 화면 (Project 카테고리)
+   ========================================= */
+.main-view {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.carousel-stage {
+  position: relative;
+  width: 100%;
+  height: 72vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.project-card {
+  position: absolute;
+  width: min(56vw, 760px);
+  aspect-ratio: 16 / 10;
+  transition: transform 0.65s var(--transition-smooth),
+              opacity 0.65s var(--transition-smooth),
+              filter 0.65s var(--transition-smooth);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 대표사진 위 상단에 얹히는 프로젝트 제목 (70% 축소 비율 반영) */
+.card-title-badge {
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--text-primary);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.project-card.is-center .card-title-badge {
+  opacity: 1;
+}
+
+.card-image-wrap {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.14);
+}
+
+.card-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--transition-smooth);
+}
+
+.project-card.is-center:hover .card-image-wrap img {
+  transform: scale(1.02);
+}
+
+.project-card.is-center {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+  filter: blur(0px) brightness(1);
+  z-index: 30;
+}
+
+.project-card.is-prev-1 {
+  transform: translateX(-44%) scale(0.82);
+  opacity: 0.48;
+  filter: blur(3px) brightness(0.92);
+  z-index: 20;
+}
+
+.project-card.is-next-1 {
+  transform: translateX(44%) scale(0.82);
+  opacity: 0.48;
+  filter: blur(3px) brightness(0.92);
+  z-index: 20;
+}
+
+.project-card.is-prev-2 {
+  transform: translateX(-76%) scale(0.66);
+  opacity: 0.22;
+  filter: blur(6px) brightness(0.9);
+  z-index: 10;
+}
+
+.project-card.is-next-2 {
+  transform: translateX(76%) scale(0.66);
+  opacity: 0.22;
+  filter: blur(6px) brightness(0.9);
+  z-index: 10;
+}
+
+.project-card.is-hidden {
+  transform: scale(0.5);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  color: var(--text-primary);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.nav-arrow:hover {
+  background: rgba(0, 0, 0, 0.08);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.nav-arrow.prev {
+  left: calc(50% - min(28vw, 380px) - 24px);
+}
+
+.nav-arrow.next {
+  right: calc(50% - min(28vw, 380px) - 24px);
+}
+
+.carousel-indicator {
+  position: absolute;
+  bottom: 32px;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--text-secondary);
+}
+
+/* =========================================
+   2. 상세 화면
+   ========================================= */
+.detail-view {
+  min-height: 100vh;
+  padding-top: 105px;
+  padding-bottom: 120px;
+  animation: fadeIn 0.45s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.detail-header {
+  text-align: center;
+  padding: 0 24px 32px;
+}
+
+.detail-title {
+  font-size: clamp(1.15rem, 2.1vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.detail-meta {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.gallery-wrapper {
+  width: 100%;
+  margin-bottom: 64px;
+}
+
+.detail-gallery {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 12px 48px 24px;
+  scroll-behavior: smooth;
+  cursor: grab;
+}
+
+.detail-gallery:active {
+  cursor: grabbing;
+}
+
+.detail-gallery::-webkit-scrollbar {
+  height: 6px;
+}
+.detail-gallery::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  margin: 0 48px;
+}
+.detail-gallery::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 3px;
+}
+
+.gallery-item {
+  flex: 0 0 auto;
+  height: clamp(280px, 46vh, 460px);
+  position: relative;
+  overflow: hidden;
+  background: #f2f2f2;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  height: 100%;
+  width: auto;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.02);
+}
+
+.video-badge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.28);
+  transition: background 0.25s ease;
+}
+
+.gallery-item:hover .video-badge {
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.play-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  padding-left: 4px;
+}
+
+.scroll-hint {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+.detail-description {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 48px 28px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.desc-inner h2 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.desc-text {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: #222222;
+  white-space: pre-line;
+}
+
+/* =========================================
+   3. Contact 카테고리 화면
+   ========================================= */
+.contact-view {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  animation: fadeIn 0.4s ease;
+}
+
+.contact-inner {
+  width: 100%;
+  max-width: 440px;
+}
+
+.contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.contact-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  min-width: 80px;
+}
+
+.contact-value {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.contact-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 라이트박스 (크게 보기) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 2.4rem;
+  cursor: pointer;
+}
+
+.lightbox-content img {
+  max-width: 90vw;
+  max-height: 86vh;
+  object-fit: contain;
+}
+
+.lightbox-content iframe {
+  width: min(88vw, 1120px);
+  aspect-ratio: 16 / 9;
+  border: none;
+}
+
+/* 모바일 대응 */
+@media (max-width: 768px) {
+  .site-header { padding: 20px; }
+  .header-left { gap: 22px; }
+  .main-nav { gap: 16px; }
+  .nav-link { font-size: 0.9rem; }
+  .project-card { width: 78vw; }
+  .nav-arrow.prev { left: 10px; }
+  .nav-arrow.next { right: 10px; }
+  .detail-gallery { padding: 12px 20px 20px; gap: 14px; }
+  .gallery-item { height: 34vh; }
+  .contact-list li { flex-direction: column; gap: 6px; }
+}
