@@ -1,7 +1,7 @@
 const PROJECTS = [
   {
     id: "project-1",
-    title: "프로젝트 1 제목",
+    title: "2026 단원미술제 선정작가전",
     meta: "2026 · Commercial Photography",
     // 메인 화면 중앙에 뜰 대표사진 (틀 없이 출력)
     cover: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=1400&q=85",
@@ -28,7 +28,7 @@ const PROJECTS = [
   },
   {
     id: "project-2",
-    title: "프로젝트 2 제목",
+    title: "2026 여르미오 페스타",
     meta: "2026 · Stage & Festival Film",
     cover: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1400&q=85",
     media: [
@@ -41,7 +41,7 @@ const PROJECTS = [
   },
   {
     id: "project-3",
-    title: "프로젝트 3 제목",
+    title: "2026 오픈 더 보노마루",
     meta: "2026 · Aerial & Documentary",
     cover: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1400&q=85",
     media: [
@@ -53,7 +53,7 @@ const PROJECTS = [
   },
   {
     id: "project-4",
-    title: "프로젝트 4 제목",
+    title: "2026 김홍도축제",
     meta: "2026 · Artwork Catalog",
     cover: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1400&q=85",
     media: [
